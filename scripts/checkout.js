@@ -9,6 +9,7 @@ hello();
 const today=dayjs();
 const deliveryDate=today.add(92,'days');
 console.log(deliveryDate.format('dddd, MMMM D'));  //Tuesday, June 3
+  function renderOrderSummary(){
 let cartSummaryHTML='';
 cart.forEach((cartItem)=>{
   const productId=cartItem.productId;
@@ -36,6 +37,7 @@ cart.forEach((cartItem)=>{
     );
     const dateString=deliveryDate.format('dddd,MMMM D');
 
+  
   cartSummaryHTML+=` <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: ${dateString}
@@ -73,8 +75,7 @@ cart.forEach((cartItem)=>{
               </div>
             </div>
           </div>
-`
-});
+  `});
 
 function deliveryOptionsHTML(matchingProduct,cartItem){
 
@@ -129,5 +130,9 @@ document.querySelectorAll('.js-delivery-option').forEach((element)=>{
   element.addEventListener('click',()=>{
     const {productId,deliveryOptionId}=element.dataset;
     updateDeliveryOption(productId,deliveryOptionId);
+    renderOrderSummary();
   });
 });
+  }
+
+  renderOrderSummary();
