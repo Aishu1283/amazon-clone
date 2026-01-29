@@ -42,3 +42,11 @@ else{
 
 }
 
+console.log('negative values');
+if(formatCurrency(-20.360)==='20.36')
+{
+    console.log('passed');
+}
+else{
+    console.log('not passed');
+}

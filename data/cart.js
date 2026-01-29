@@ -73,3 +73,7 @@ export function updateDeliveryOption(productId,deliveryOptionId){
 
          saveToStorage();
 }
+
+export function saveCart(){
+    localStorage.setItem('cart',JSON.stringify(cart));
+}
